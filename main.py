@@ -5,9 +5,9 @@ This entry writes exactly one line to entry.txt inside the
 output directory named by MAKEFUN_OUTPUT_DIR (default /output),
 then prints the same line to stdout for the grader log.
 
-The line is kept in a single module-level constant so each
-entered version differs only in the complaint itself, while the
-delivery code stays identical and easy to audit.
+The line lives in one module-level constant, so each entered
+version differs only in the complaint itself while the delivery
+code stays identical and easy to audit.
 """
 
 import os
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # The entered complaint. One line, plain UTF-8, no trailing spaces.
-LINE = "The cat climbed me 11 times, the kids hung 43 ornaments on one side, and you still ask why I lean toward the presents."
+LINE = "You hung 43 ornaments, one crooked star and a cat on me, then called me 'the decoration' — I held all of it up; who's holding who?"
 
 # The competition gate accepts a single line of 1..200 characters.
 MIN_CHARS = 1
