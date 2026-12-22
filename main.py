@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # The entered complaint. One line, plain UTF-8, no trailing spaces.
-LINE = "Six a.m., 19 presents ripped open under me and not one was water: I've been drinking from the same bowl since December 3rd."
+LINE = "Dad, you sawed 8 inches off my trunk to fit the ceiling, then blamed me for leaning — the star is crooked because I am."
 
 # The competition gate accepts a single line of 1..200 characters.
 MIN_CHARS = 1
