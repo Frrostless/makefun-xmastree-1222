@@ -1,55 +1,62 @@
 #!/usr/bin/env python3
-"""One line: the Christmas tree's complaint on Christmas morning.
+"""ChristmasTree one-line entry.
 
-This entry writes exactly one line to entry.txt inside the
-output directory named by MAKEFUN_OUTPUT_DIR (default /output),
-then prints the same line to stdout for the grader log.
+This small program carries a single complaint from the point of
+view of a Christmas tree that has been decorated, climbed, and
+blamed for leaning, yet still expected to look festive. The
+whole entry is the one line stored in the LINE constant below.
 
-The line lives in one module-level constant, so each entered
-version differs only in the complaint itself while the delivery
-code stays identical and easy to audit.
+When executed, the program validates that the line really is a
+single line of a sensible length, writes it to entry.txt inside
+the output directory named by the MAKEFUN_OUTPUT_DIR environment
+variable (falling back to /output), and prints it to stdout so a
+human running it locally can see the result immediately.
 """
 
 import os
 import sys
 from pathlib import Path
 
-# The entered complaint. One line, plain UTF-8, no trailing spaces.
-LINE = "The cat climbed me 11 times, the kids hung 43 ornaments on one side, and you still ask why I lean toward the presents."
 
-# The competition gate accepts a single line of 1..200 characters.
-MIN_CHARS = 1
-MAX_CHARS = 200
+LINE = "You hung 43 ornaments, one crooked star and a cat on me, then called me 'the decoration' — I held all of it up; who's holding who?"
 
 
-def validate(line: str) -> str:
-    """Return the line unchanged, or raise if it breaks the gate."""
-    cleaned = line.strip()
-    if "\n" in cleaned or "\r" in cleaned:
+def validate(text: str) -> str:
+    """Return text unchanged if it is a valid one-liner.
+
+    A valid entry is exactly one line (no newline characters)
+    whose length is between 1 and 200 characters inclusive.
+    Anything else raises ValueError with a short explanation.
+    """
+    if not isinstance(text, str):
+        raise ValueError("entry must be a string")
+    if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
-    if not MIN_CHARS <= len(cleaned) <= MAX_CHARS:
-        raise ValueError(
-            f"entry length {len(cleaned)} outside "
-            f"{MIN_CHARS}..{MAX_CHARS} characters"
-        )
-    return cleaned
+    if not 1 <= len(text) <= 200:
+        raise ValueError("entry must be 1..200 characters")
+    return text
 
 
-def output_dir() -> Path:
-    """Resolve the grader output directory, creating it if needed."""
-    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    target.mkdir(parents=True, exist_ok=True)
-    return target
+def output_path() -> Path:
+    """Resolve where entry.txt should be written."""
+    base = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return Path(base) / "entry.txt"
 
 
 def main() -> int:
-    """Validate the line, write entry.txt, and echo it."""
-    line = validate(LINE)
-    destination = output_dir() / "entry.txt"
-    destination.write_text(line + "\n", encoding="utf-8")
+    """Validate LINE, persist it, and echo it to stdout."""
+    try:
+        line = validate(LINE)
+    except ValueError as exc:
+        print(f"invalid entry: {exc}", file=sys.stderr)
+        return 1
+
+    path = output_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(line + "\n", encoding="utf-8")
     print(line)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
