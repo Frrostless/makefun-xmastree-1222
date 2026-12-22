@@ -11,14 +11,14 @@ single line of a sensible length, writes it to entry.txt inside
 the output directory named by the MAKEFUN_OUTPUT_DIR environment
 variable (falling back to /output), and prints it to stdout so a
 human running it locally can see the result immediately.
-"""
+ Version 2 sharpens the thirst complaint."""
 
 import os
 import sys
 from pathlib import Path
 
 
-LINE = "You hung 43 ornaments, one crooked star and a cat on me, then called me 'the decoration' — I held all of it up; who's holding who?"
+LINE = "Six a.m., 19 presents ripped open under me and not one was water: I've been drinking from the same bowl since December 3rd."
 
 
 def validate(text: str) -> str:
