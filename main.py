@@ -11,14 +11,14 @@ single line of a sensible length, writes it to entry.txt inside
 the output directory named by the MAKEFUN_OUTPUT_DIR environment
 variable (falling back to /output), and prints it to stdout so a
 human running it locally can see the result immediately.
- Version 3 blames the sawed trunk for the lean."""
+ Version 4 counts the cat climbs and lopsided ornaments."""
 
 import os
 import sys
 from pathlib import Path
 
 
-LINE = "Dad, you sawed 8 inches off my trunk to fit the ceiling, then blamed me for leaning — the star is crooked because I am."
+LINE = "The cat climbed me 11 times, the kids hung 43 ornaments on one side, and you still ask why I lean toward the presents."
 
 
 def validate(text: str) -> str:
